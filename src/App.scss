@@ -1,0 +1,43 @@
+.small-input {
+    height: 32px;
+    width: 250px;
+}
+
+.ui.popup {
+  max-width: 600px !important;
+  word-break: break-all;
+}
+
+.close-btn {
+    position: absolute;
+    cursor: pointer;
+    right: 14px;
+    top: 14px;
+    width: 30px;
+    height: 30px;
+  }
+  
+  .close-btn:before,
+  .close-btn:after {
+    position: absolute;
+    left: 15px;
+    content: " ";
+    height: 25px;
+    width: 2px;
+    background-color: black;
+  }
+  .close-btn:before {
+    transform: rotate(45deg);
+  }
+  .close-btn:after {
+    transform: rotate(-45deg);
+  }
+
+  .ui.modal.new-paramGroup > .actions,
+.ui.modal.delete-paramGroup > .actions {
+  border: none;
+}
+
+.ui.modal > .actions {
+  background: none;
+}
