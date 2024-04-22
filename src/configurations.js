@@ -15,7 +15,7 @@ const Configurations = ({ t, store }) => {
 
   return (
     <Provider store={store}>
-        <Router basename={process.env.NODE_ENV === "production" ? "/database" : ""}>
+        <Router basename={process.env.NODE_ENV === "production" ? "/mq" : ""}>
         <Switch>
           <Route exact path={"/configurations"} render={() => <ConfigurationsContent t={t} />} />
           <Route exact path={"/configurations/:id"} render={() => <ConfigurationsDetails t={t} />} />
