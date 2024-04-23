@@ -152,6 +152,12 @@
     justify-content: center;
     margin-top: 20px;
   }
+  .temp-loader {
+    height: 200px;
+    .ui.loader {
+      display: block;
+    }
+  }
 }
 
 .ui.small.modal.wrapper-deleteForm {

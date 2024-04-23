@@ -18,7 +18,7 @@ const ConfigurationsDetails = ({ t, history }) => {
   window.goToRootRoute = () => history.push("/brokers");
 
   const { id } = useParams();
-console.log(id);
+
   const dispatch = useDispatch();
 
   const user = useSelector((state) => state.host.user);
@@ -40,8 +40,8 @@ console.log(id);
   }, [configurationFile]);
 
   const saveFile = () => {
-    dispatch(updateConfigurationFile(id, config))
-  }
+    dispatch(updateConfigurationFile(id, config));
+  };
   return (
     <div className="configuration-details">
       <ButtonBack back={t("back")} path={"/configurations"} />
@@ -67,11 +67,15 @@ console.log(id);
         <Segment className="configuration-file">
           <h3>{t("configurationFile")}</h3>
           <Divider />
-          <TextArea value={config} onChange={(e) => setConfig(e.currentTarget.value)} spellCheck={false}/>
-          <Button primary disabled={configurationFile === config} onClick={saveFile}>{t("save")}</Button>
+          <TextArea value={config} onChange={(e) => setConfig(e.currentTarget.value)} spellCheck={false} />
+          <Button primary disabled={configurationFile === config} onClick={saveFile}>
+            {t("save")}
+          </Button>
         </Segment>
       ) : (
-        <Loader />
+        <Segment className="temp-loader">
+          <Loader />
+        </Segment>
       )}
       <Segment className="configuration-details-delete">
         <div>
