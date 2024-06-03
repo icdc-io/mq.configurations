@@ -58,9 +58,9 @@ const NewConfigurationModal = ({ t, open, setOpen }) => {
               onChange={onChangeInputHandler("name")}
               error={
                 !nameRegex.test(configurrationData.name)
-                  ? { content: t("nameParamGroupValidationText") }
+                  ? { content: t("nameConfigValidationText") }
                   : configurrationData.name.length > 255
-                  ? { content: t("nameParamGroupValidationLengthText") }
+                  ? { content: t("nameConfigValidationLengthText") }
                   : null
               }
             />
