@@ -42,6 +42,9 @@ const ConfigurationsDetails = ({ t, history }) => {
   const saveFile = () => {
     dispatch(updateConfigurationFile(id, config));
   };
+
+  const isDefaultConfig = configuration.default;
+
   return (
     <div className="configuration-details">
       <ButtonBack back={t("back")} path={"/configurations"} />
@@ -77,7 +80,8 @@ const ConfigurationsDetails = ({ t, history }) => {
           <Loader />
         </Segment>
       )}
-      <Segment className="configuration-details-delete">
+
+      {!isDefaultConfig && <Segment className="configuration-details-delete">
         <div>
           <h3>{t("deleteConfiguration")}</h3>
           <p>{t("cannotBeUndone")}</p>
@@ -85,7 +89,8 @@ const ConfigurationsDetails = ({ t, history }) => {
         <Button basic color="red" onClick={() => setOpenDeleteModal(true)}>
           {t("delete")}
         </Button>
-      </Segment>
+      </Segment>}
+      
       {openDeleteModal && <DeleteModal t={t} item={configuration} open={openDeleteModal} setOpen={setOpenDeleteModal} />}
     </div>
   );
