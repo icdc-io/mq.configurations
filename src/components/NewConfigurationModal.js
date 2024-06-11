@@ -33,7 +33,7 @@ const NewConfigurationModal = ({ t, open, setOpen }) => {
     setOpen(false);
   };
 
-  const createNewInstance = () => {
+  const createNewConf = () => {
     dispatch(createConfiguration(configurrationData));
     closeModal();
   };
@@ -91,7 +91,7 @@ const NewConfigurationModal = ({ t, open, setOpen }) => {
         <Button
           primary
           content={t("create")}
-          onClick={createNewInstance}
+          onClick={createNewConf}
           disabled={!configurrationData.name || !configurrationData.engine || !configurrationData.inherit_from || !configurrationData.description}
         />
       </Modal.Actions>
