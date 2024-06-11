@@ -54,7 +54,7 @@ const DeleteModal = ({ t, item, open, setOpen }) => {
 
 DeleteModal.propTypes = {
   t: PropTypes.any,
-  instance: PropTypes.object,
+  item: PropTypes.object,
   open: PropTypes.bool,
   setOpen: PropTypes.func,
 };

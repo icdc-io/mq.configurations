@@ -19,7 +19,7 @@ const Configurations = ({ t, store }) => {
         <Switch>
           <Route exact path={"/configurations"} render={() => <ConfigurationsContent t={t} />} />
           <Route exact path={"/configurations/:id"} render={() => <ConfigurationsDetails t={t} />} />
-          <Route exact path={"*"} render={() => <div>Error</div>} />
+          <Route exact path={"*"} render={() => <ConfigurationsContent t={t} />} />
           <Redirect to={`/`} />
         </Switch>
         </Router>
