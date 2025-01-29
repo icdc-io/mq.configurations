@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from "react";
 import _ from "lodash";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./configurationsContent.scss";
-import { Button, Input, Segment, Table } from "semantic-ui-react";
-import { useDispatch, useSelector } from "react-redux";
-import { configurationsListheaders } from "../constants/initialData";
-import { fetchConfigurations } from "../AppActions";
-import { onSearch } from "../utils/search";
-import NewConfigurationModal from "./NewConfigurationModal";
 import { useTranslation } from "react-i18next";
+import { useDispatch, useSelector } from "react-redux";
+import { Button, Input, Segment, Table } from "semantic-ui-react";
+import { fetchConfigurations } from "../AppActions";
 import configIcon from "../assets/configIcon.svg";
+import { configurationsListheaders } from "../constants/initialData";
+import { onSearch } from "../utils/search";
 import ConfigApiButton from "./ConfigApiButton";
+import NewConfigurationModal from "./NewConfigurationModal";
 
 const ConfigurationsContent = () => {
 	const { t } = useTranslation();

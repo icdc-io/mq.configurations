@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import { Modal, Button, Divider, Input } from "semantic-ui-react";
 import PropTypes from "prop-types";
+import React, { useState } from "react";
 import { useDispatch } from "react-redux";
+import { Button, Divider, Input, Modal } from "semantic-ui-react";
 import "./ConfigurationsDetails.scss";
-import { deleteConfiguration } from "../AppActions";
-import { useHistory } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useHistory } from "react-router-dom";
+import { deleteConfiguration } from "../AppActions";
 
 const DeleteModal = ({ item, open, setOpen }) => {
 	const [confirm, setConfirm] = useState("");

@@ -1,8 +1,8 @@
+import Loader from "container/Loader";
 import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
-import { Routes, Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { ConfigurationsStore } from "./AppReducer";
-import Loader from "container/Loader";
 import "./App.scss";
 
 const ConfigurationsContent = React.lazy(

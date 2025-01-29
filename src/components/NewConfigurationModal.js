@@ -1,19 +1,19 @@
+import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import {
-	Modal,
 	Button,
-	Input,
-	TextArea,
-	Select,
 	Form,
+	Input,
+	Modal,
+	Select,
+	TextArea,
 } from "semantic-ui-react";
-import PropTypes from "prop-types";
 import "./configurationsContent.scss";
-import { initParameterGroupData } from "../constants/initialData";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { createConfiguration, fetchParentConfigs } from "../AppActions";
 import { fetchEngines } from "../AppActions";
-import { useTranslation } from "react-i18next";
+import { initParameterGroupData } from "../constants/initialData";
 
 const NewConfigurationModal = ({ open, setOpen }) => {
 	const dispatch = useDispatch();

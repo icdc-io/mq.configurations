@@ -1,10 +1,10 @@
+import ApiButton, { ActionTypes } from "container/ApiButton";
 import React from "react";
 import {
-	configurationsUrl,
 	configurationUrl,
+	configurationsUrl,
 	getFullUrl,
 } from "../AppConstants";
-import ApiButton, { ActionTypes } from "container/ApiButton";
 
 const configurationCreate = {
 	description: "Default parameter group for rabbitmq",

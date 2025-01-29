@@ -1,22 +1,22 @@
-import React, { useEffect, useState } from "react";
 import _ from "lodash";
+import React, { useEffect, useState } from "react";
 import "./ConfigurationsDetails.scss";
-import ButtonBack from "../general/ButtonBack";
-import { Button, Card, Divider, Segment, TextArea } from "semantic-ui-react";
+import Loader from "container/Loader";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { groupInfoContentCells } from "../constants/initialData";
+import { useParams } from "react-router-dom";
+import { Button, Card, Divider, Segment, TextArea } from "semantic-ui-react";
 import {
 	fetchConfiguration,
 	fetchConfigurationFile,
 	fetchConfigurationFileList,
 	updateConfigurationFile,
 } from "../AppActions";
-import { useParams } from "react-router-dom";
-import DeleteModal from "./DeleteModal";
+import { groupInfoContentCells } from "../constants/initialData";
+import ButtonBack from "../general/ButtonBack";
 import { onSearch } from "../utils/search";
-import { useTranslation } from "react-i18next";
 import ConfigApiButton from "./ConfigApiButton";
-import Loader from "container/Loader";
+import DeleteModal from "./DeleteModal";
 
 const ApiButton = React.lazy(() => import("container/ApiButton"));
 

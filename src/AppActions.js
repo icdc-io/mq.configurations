@@ -1,7 +1,7 @@
-import * as ActionTypes from "./AppConstants";
-import { fetchData, deleteData, createData, updateData } from "container/Api";
-import { toast } from "sonner";
+import { createData, deleteData, fetchData, updateData } from "container/Api";
 import _ from "lodash";
+import { toast } from "sonner";
+import * as ActionTypes from "./AppConstants";
 
 const notificationOptions = { position: "top-right" };
 
