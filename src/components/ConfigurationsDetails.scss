@@ -47,11 +47,11 @@
       flex-direction: column;
       margin: 0 100px 0 0;
       padding: 10px;
+      border-left: 1px solid #22242626;
 
       &:first-child {
         border: none;
       }
-      border-left: 1px solid #22242626;
       p {
         font-size: 14px;
         line-height: 16px;
@@ -160,7 +160,7 @@
   }
 }
 
-.ui.small.modal.wrapper-deleteForm {
+.ui.small.modal.wrapper-deleteConfigForm {
   max-width: 640px;
   padding: 0px;
 
@@ -213,6 +213,31 @@
     right: 20px;
   }
 
+  .close-btn {
+    position: absolute;
+    cursor: pointer;
+    right: 14px;
+    top: 14px;
+    width: 30px;
+    height: 30px;
+  }
+  
+  .close-btn:before,
+  .close-btn:after {
+    position: absolute;
+    left: 15px;
+    content: " ";
+    height: 25px;
+    width: 2px;
+    background-color: black;
+  }
+  .close-btn:before {
+    transform: rotate(45deg);
+  }
+  .close-btn:after {
+    transform: rotate(-45deg);
+  }
+
   .confirm-form {
     span {
       font-size: 18px;
@@ -222,10 +247,4 @@
       }
     }
   }
-}
-
-.empty-list {
-  font-size: 14px;
-  color: #b0b0b0;
-  font-weight: 500;
 }
