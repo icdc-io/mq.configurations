@@ -1,78 +1,89 @@
-import PropTypes from "prop-types";
-import React, { useState } from "react";
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "container/Modal";
+import React, { forwardRef, useImperativeHandle, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Button, Divider, Input, Modal } from "semantic-ui-react";
 import "./ConfigurationsDetails.scss";
+import { Button } from "container/Button";
+import { Input } from "container/Input";
 import { useTranslation } from "react-i18next";
-import { useHistory } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 import { deleteConfiguration } from "../AppActions";
 
-const DeleteModal = ({ item, open, setOpen }) => {
+const DeleteModal = (_props, ref) => {
 	const [confirm, setConfirm] = useState("");
 	const { t } = useTranslation();
+	const [item, setItem] = useState(null);
+	const [open, setOpen] = useState(false);
 
 	const dispatch = useDispatch();
-	const history = useHistory();
+	// const navigate = useNavigate();
+
+	useImperativeHandle(ref, () => ({
+		handleClick: (instance) => {
+			setItem(instance);
+			setOpen(true);
+		},
+	}));
 
 	const closeModal = () => {
 		setOpen(false);
 	};
 
+	if (!item) return null;
+
 	const onConfirm = () => {
 		dispatch(deleteConfiguration(item.id));
 		closeModal();
-		history.push("/configurations");
+		// navigate("/configurations");
 	};
 
 	return (
-		<Modal
-			size="small"
-			open={open}
-			className="wrapper-deleteConfigForm"
-			onClose={closeModal}
-		>
-			<Modal.Content>
-				<button type="button" className="close-btn" onClick={closeModal} />
-				<label className="title-deleteForm">{t("deleteConfiguration")}</label>
+		<Dialog open={open} onOpenChange={closeModal}>
+			<DialogContent>
+				<DialogHeader>
+					<DialogTitle>{t("deleteConfiguration")}</DialogTitle>
+				</DialogHeader>
 				<div className="descr-deleteForm">
 					<span>{t("deleteMessage")}</span>
-					<span className="nameAccount">{item.name}?</span>
+					<span className="nameAccount">
+						<b>{item.name}</b>?
+					</span>
 				</div>
 				<div className="warning">
 					<span>{t("deleteConfigurationWarn")}</span>
 				</div>
-			</Modal.Content>
-			<Divider />
-			<Modal.Content style={{ paddingTop: "1rem" }}>
-				<div className="confirm-form" style={{ marginBottom: "1rem" }}>
+				<hr />
+				<div className="confirm-form">
 					<span>{t("type")}</span>
-					<span>{item.name}</span>
+					<span>
+						<b>{item.name}</b>
+					</span>
 					<span>{t("toConfirm")}</span>
 				</div>
-				<Input
-					value={confirm}
-					onChange={(e) => setConfirm(e.currentTarget.value)}
-					style={{ width: "50%" }}
-				/>
-			</Modal.Content>
-			<Modal.Actions align="right">
-				<Button content={t("cancel")} onClick={closeModal} />
-				<Button
-					negative
-					disabled={confirm != item.name}
-					content={t("delete")}
-					onClick={onConfirm}
-				/>
-			</Modal.Actions>
-		</Modal>
+				<Input value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+				<DialogFooter>
+					<DialogClose asChild>
+						<Button variant="secondary" onClick={closeModal}>
+							{t("cancel")}
+						</Button>
+					</DialogClose>
+					<Button
+						variant="warning"
+						disabled={confirm !== item.name}
+						onClick={onConfirm}
+					>
+						{t("delete")}
+					</Button>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
 	);
 };
 
-DeleteModal.propTypes = {
-	t: PropTypes.any,
-	item: PropTypes.object,
-	open: PropTypes.bool,
-	setOpen: PropTypes.func,
-};
-
-export default DeleteModal;
+export default forwardRef(DeleteModal);

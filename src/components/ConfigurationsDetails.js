@@ -1,11 +1,13 @@
 import _ from "lodash";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./ConfigurationsDetails.scss";
+import { Button } from "container/Button";
 import Loader from "container/Loader";
+import { Segment } from "container/Segment";
+import { Textarea } from "container/Textarea";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { Button, Card, Divider, Segment, TextArea } from "semantic-ui-react";
 import {
 	fetchConfiguration,
 	fetchConfigurationFile,
@@ -14,7 +16,7 @@ import {
 } from "../AppActions";
 import { groupInfoContentCells } from "../constants/initialData";
 import ButtonBack from "../general/ButtonBack";
-import { onSearch } from "../utils/search";
+// import { onSearch } from "../utils/search";
 import ConfigApiButton from "./ConfigApiButton";
 import DeleteModal from "./DeleteModal";
 
@@ -24,10 +26,10 @@ const ConfigurationsDetails = () => {
 	const { t } = useTranslation();
 
 	const { id } = useParams();
+	const ref = useRef();
 
 	const dispatch = useDispatch();
 
-	const user = useSelector((state) => state.host.user);
 	const configuration = useSelector(
 		(state) => state.ConfigurationsStore.configuration,
 	);
@@ -37,9 +39,7 @@ const ConfigurationsDetails = () => {
 	const configurationFileFetchStatus = useSelector(
 		(state) => state.ConfigurationsStore.configurationFileFetchStatus,
 	);
-	const baseUrls = useSelector((state) => state.host.baseUrls);
 
-	const [openDeleteModal, setOpenDeleteModal] = useState(false);
 	const [config, setConfig] = useState("");
 
 	useEffect(() => {
@@ -57,6 +57,12 @@ const ConfigurationsDetails = () => {
 
 	const isDefaultConfig = configuration.default;
 
+	const onDelete = (instance) => (_e) => {
+		if (ref.current) {
+			ref.current.handleClick(instance);
+		}
+	};
+
 	return (
 		<div className="configuration-details">
 			<ButtonBack back={t("back")} path={-1} />
@@ -67,7 +73,9 @@ const ConfigurationsDetails = () => {
 
 			<Segment>
 				<h4>{t("configurationInfo")}</h4>
-				<Divider />
+				<br />
+				<hr />
+				<br />
 				<div className="group-info">
 					{groupInfoContentCells.map((el, i) => (
 						<div key={i} className="group-info-item">
@@ -81,17 +89,15 @@ const ConfigurationsDetails = () => {
 			{configurationFileFetchStatus === "fulfilled" ? (
 				<Segment className="configuration-file">
 					<h3>{t("configurationFile")}</h3>
-					<Divider />
-					<TextArea
+					<br />
+					<hr />
+					<br />
+					<Textarea
 						value={config}
-						onChange={(e) => setConfig(e.currentTarget.value)}
+						onChange={(e) => setConfig(e.target.value)}
 						spellCheck={false}
 					/>
-					<Button
-						primary
-						disabled={configurationFile === config}
-						onClick={saveFile}
-					>
+					<Button disabled={configurationFile === config} onClick={saveFile}>
 						{t("save")}
 					</Button>
 				</Segment>
@@ -107,19 +113,17 @@ const ConfigurationsDetails = () => {
 						<h3>{t("deleteConfiguration")}</h3>
 						<p>{t("cannotBeUndone")}</p>
 					</div>
-					<Button basic color="red" onClick={() => setOpenDeleteModal(true)}>
+					<Button
+						variant="outline"
+						color="red"
+						onClick={onDelete(configuration)}
+					>
 						{t("delete")}
 					</Button>
 				</Segment>
 			)}
 
-			{openDeleteModal && (
-				<DeleteModal
-					item={configuration}
-					open={openDeleteModal}
-					setOpen={setOpenDeleteModal}
-				/>
-			)}
+			<DeleteModal ref={ref} />
 		</div>
 	);
 };

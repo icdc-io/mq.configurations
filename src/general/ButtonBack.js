@@ -1,17 +1,19 @@
+import { Button } from "container/Button";
 import PropTypes from "prop-types";
 import React from "react";
 import { Link } from "react-router-dom";
-import { Button } from "semantic-ui-react";
 
 const ButtonBack = ({ back, path }) => {
 	return (
 		<Link to={path}>
 			<Button
-				className="back back__top"
-				labelPosition="left"
-				icon="left chevron"
-				content={back}
-			/>
+				variant="back"
+				// className="back back__top"
+				// labelPosition="left"
+				// icon="left chevron"
+			>
+				{back}
+			</Button>
 		</Link>
 	);
 };

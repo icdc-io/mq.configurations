@@ -1,31 +1,39 @@
 import PropTypes from "prop-types";
-import React, { useEffect, useState } from "react";
-import {
-	Button,
-	Form,
-	Input,
-	Modal,
-	Select,
-	TextArea,
-} from "semantic-ui-react";
+import React, { useEffect } from "react";
 import "./configurationsContent.scss";
+import { Button } from "container/Button";
+import { Form, useForm } from "container/Form";
+import {
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "container/Modal";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { createConfiguration, fetchParentConfigs } from "../AppActions";
 import { fetchEngines } from "../AppActions";
 import { initParameterGroupData } from "../constants/initialData";
+import { InputFormField } from "./InputFormField";
+import { SelectFormField } from "./SelectFormField";
+import { TextareaFormField } from "./TextareaFormField";
+
+const MAX_LENGTH = 255;
+const nameRegex = /^[A-Za-z0-9\-]*$/;
 
 const NewConfigurationModal = ({ open, setOpen }) => {
 	const dispatch = useDispatch();
 	const { t } = useTranslation();
+	const form = useForm({
+		defaultValues: initParameterGroupData,
+	});
+	const engine = form.getValues("engine");
 
 	const engines = useSelector((state) => state.ConfigurationsStore.engines);
 	const parentConfigs = useSelector(
 		(state) => state.ConfigurationsStore.parentConfigs,
-	);
-
-	const [configurationData, setConfigurationData] = useState(
-		initParameterGroupData,
 	);
 
 	useEffect(() => {
@@ -33,115 +41,120 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 	}, [dispatch]);
 
 	useEffect(() => {
-		configurationData.engine &&
-			dispatch(fetchParentConfigs(configurationData.engine));
-	}, [dispatch, configurationData.engine]);
+		engine && dispatch(fetchParentConfigs(engine));
+	}, [dispatch, engine]);
 
-	const onChangeInputHandler = (field) => (e) =>
-		setConfigurationData({ ...configurationData, [field]: e.target.value });
-	const onChangeSelectHandler =
-		(field) =>
-		(e, { value }) =>
-			setConfigurationData({ ...configurationData, [field]: value });
+	// const onChangeInputHandler = (field) => (e) =>
+	// 	setConfigurationData({ ...configurationData, [field]: e.target.value });
+	// const onChangeSelectHandler =
+	// 	(field) =>
+	// 	(e, { value }) =>
+	// 		setConfigurationData({ ...configurationData, [field]: value });
 
 	const closeModal = () => {
 		setOpen(false);
 	};
 
-	const createNewConf = () => {
-		dispatch(createConfiguration(configurationData));
+	const createNewConf = (values) => {
+		const payload = {
+			...values,
+			engine: +values.engine,
+			inherit_from: +values.inherit_from,
+		};
+		dispatch(createConfiguration(payload));
 		closeModal();
 	};
 
 	const engineOptions = engines.map((el) => ({
 		key: el.id,
-		value: el.id,
+		value: el.id + "",
 		text: el.name,
 	}));
 	const parentConfigsOptions = parentConfigs.map((el) => ({
 		key: el.id,
-		value: el.id,
+		value: el.id + "",
 		text: el.name,
 	}));
 
-	const nameRegex = /^[A-Za-z0-9\-]*$/;
-
 	return (
-		<Modal
-			size="small"
-			open={open}
-			className="new-configuration"
-			onClose={closeModal}
-			style={{ width: 384 }}
-		>
-			<Modal.Content>
-				<button type="button" className="close-btn" onClick={closeModal} />
-				<h2>{t("newConfiguration")}</h2>
-				<Form className="new-configuration-form">
-					<div className="new-configuration-item">
-						<Form.Field
-							control={Input}
-							label={t("name")}
-							placeholder={t("configurationNamePlaceholder")}
-							value={configurationData.name}
-							onChange={onChangeInputHandler("name")}
-							error={
-								!nameRegex.test(configurationData.name)
-									? { content: t("nameConfigValidationText") }
-									: configurationData.name.length > 255
-										? { content: t("nameConfigValidationLengthText") }
-										: null
-							}
+		<Dialog open={open} onOpenChange={closeModal}>
+			<DialogContent className="new-configuration ">
+				<DialogHeader>
+					<DialogTitle>{t("newConfiguration")}</DialogTitle>
+				</DialogHeader>
+				<Form {...form}>
+					<form
+						className="new-configuration-form"
+						onSubmit={form.handleSubmit(createNewConf)}
+					>
+						<InputFormField
+							form={form}
+							fieldInfo={{
+								name: "name",
+								label: "name",
+								placeholder: "configurationNamePlaceholder",
+								rules: {
+									required: "required",
+									pattern: {
+										value: nameRegex,
+										message: "nameConfigValidationText",
+									},
+									maxLength: {
+										value: MAX_LENGTH,
+										message: "nameConfigValidationLengthText",
+									},
+								},
+							}}
 						/>
-					</div>
-					<div className="new-configuration-item">
-						<label>{t("brokerType")}</label>
-						<Select
-							value={configurationData.engine}
-							options={engineOptions}
-							onChange={onChangeSelectHandler("engine")}
+						<SelectFormField
+							form={form}
+							fieldInfo={{
+								name: "engine",
+								label: "brokerType",
+								options: engineOptions,
+								rules: {
+									required: "required",
+								},
+							}}
 						/>
-					</div>
-					<div className="new-configuration-item">
-						<label>{t("parentConfiguration")}</label>
-						<Select
-							value={configurationData.inherit_from}
-							options={parentConfigsOptions}
-							onChange={onChangeSelectHandler("inherit_from")}
+						<SelectFormField
+							form={form}
+							fieldInfo={{
+								name: "inherit_from",
+								label: "parentConfiguration",
+								options: parentConfigsOptions,
+								rules: {
+									required: "required",
+								},
+							}}
 						/>
-					</div>
-					<div className="new-configuration-item">
-						<Form.Field
-							control={TextArea}
-							label={t("description")}
-							value={configurationData.description}
-							onChange={onChangeInputHandler("description")}
-							placeholder={t("configurationDescrPlaceholder")}
-							error={
-								configurationData.description.length > 255
-									? { content: t("descriptionValidationText") }
-									: null
-							}
+						<TextareaFormField
+							form={form}
+							fieldInfo={{
+								name: "description",
+								label: "description",
+								placeholder: "configurationDescrPlaceholder",
+								rules: {
+									required: "required",
+									maxLength: {
+										value: MAX_LENGTH,
+										message: "descriptionValidationText",
+									},
+								},
+							}}
 						/>
-					</div>
+						<DialogFooter>
+							<DialogClose asChild>
+								<Button type="button" variant="secondary" onClick={closeModal}>
+									{t("cancel")}
+								</Button>
+							</DialogClose>
+							<Button type="submit">{t("create")}</Button>
+						</DialogFooter>
+					</form>
 				</Form>
-			</Modal.Content>
-
-			<Modal.Actions align="right" style={{ borderTop: "none" }}>
-				<Button content={t("cancel")} onClick={closeModal} />
-				<Button
-					primary
-					content={t("create")}
-					onClick={createNewConf}
-					disabled={
-						!configurationData.name ||
-						!configurationData.engine ||
-						!configurationData.inherit_from ||
-						!configurationData.description
-					}
-				/>
-			</Modal.Actions>
-		</Modal>
+			</DialogContent>
+		</Dialog>
 	);
 };
 

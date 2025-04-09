@@ -43,7 +43,7 @@ export const paramsListDetailsHeaders = [
 
 export const initParameterGroupData = {
 	description: "",
-	engine: 0,
-	inherit_from: 0,
+	engine: "",
+	inherit_from: "",
 	name: "",
 };

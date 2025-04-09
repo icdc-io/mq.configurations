@@ -2,9 +2,20 @@ import _ from "lodash";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./configurationsContent.scss";
+import { Button } from "container/Button";
+import { Input } from "container/Input";
+import Loader from "container/Loader";
+import { Segment } from "container/Segment";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "container/Table";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { Button, Input, Segment, Table } from "semantic-ui-react";
 import { fetchConfigurations } from "../AppActions";
 import configIcon from "../assets/configIcon.svg";
 import { configurationsListheaders } from "../constants/initialData";
@@ -25,6 +36,9 @@ const ConfigurationsContent = () => {
 	const user = useSelector((state) => state.host.user);
 	const configurations = useSelector(
 		(state) => state.ConfigurationsStore.configurations,
+	);
+	const configurationsFetchStatus = useSelector(
+		(state) => state.ConfigurationsStore.configurationsFetchStatus,
 	);
 
 	useEffect(() => {
@@ -50,17 +64,17 @@ const ConfigurationsContent = () => {
 	};
 
 	const displayHeaders = configurationsListheaders.map((item, key) => (
-		<Table.HeaderCell
+		<TableHead
 			key={key}
 			sorted={column === item.name ? direction : null}
-			onClick={() => {
+			onSort={() => {
 				if (item.sortable) {
 					handleSort(item.name);
 				}
 			}}
 		>
 			{item.headerName ? t(item.headerName) : ""}
-		</Table.HeaderCell>
+		</TableHead>
 	));
 
 	const tableCells = (parameter) => {
@@ -70,8 +84,11 @@ const ConfigurationsContent = () => {
 			if (header.name === "name") {
 				content = (
 					<div>
-						<Link to={`${parameter.id}`} className="name-cell">
-							<img src={configIcon} width={26} />
+						<Link
+							to={`${parameter.id}`}
+							className="name-cell flex gap-2 items-center"
+						>
+							<img src={configIcon} width={26} alt="Config" />
 							{content}
 						</Link>
 					</div>
@@ -79,30 +96,34 @@ const ConfigurationsContent = () => {
 			}
 
 			return (
-				<Table.Cell key={key} textAlign="left" width={header.width}>
+				<TableCell key={key} align="left" width={header.width}>
 					{content || "—"}
-				</Table.Cell>
+				</TableCell>
 			);
 		});
 		return tableRow;
 	};
 
 	const displayTableData = filteredData.map((el, key) => (
-		<Table.Row key={key}>{tableCells(el)}</Table.Row>
+		<TableRow key={key}>{tableCells(el)}</TableRow>
 	));
 
 	const configurationsNotFound = (
-		<Table.Row className="configurations-not-found">
-			<Table.Cell colSpan="8">
+		<TableRow className="configurations-not-found">
+			<TableCell colSpan="8">
 				<div className="configurations-not-found-item">
 					<p>{t("no_configurations_found")}</p>
-					<Button primary onClick={() => setOpenCreateModal(true)}>
+					<br />
+					<Button onClick={() => setOpenCreateModal(true)}>
 						{t("newConfiguration")}
 					</Button>
 				</div>
-			</Table.Cell>
-		</Table.Row>
+			</TableCell>
+		</TableRow>
 	);
+
+	if (!configurationsFetchStatus || configurationsFetchStatus === "pending")
+		return <Loader />;
 
 	return (
 		<Segment className="configurations">
@@ -115,33 +136,29 @@ const ConfigurationsContent = () => {
 			</div>
 			<div className="configurations-actions">
 				<Input
-					className="small-input"
-					icon="search"
+					containerClassName="small-input"
+					variant="search"
 					placeholder={t("searchByKeyword")}
 					onChange={(event) => setSearch(event.target.value)}
 					value={search}
 				/>
-				<div style={{ display: "flex" }}>
+				<div className="flex">
 					<ConfigApiButton />
-					<Button primary onClick={() => setOpenCreateModal(true)}>
+					<Button onClick={() => setOpenCreateModal(true)}>
 						{t("newConfiguration")}
 					</Button>
 				</div>
 			</div>
-			<div className="table-container" style={{ minHeight: 590 }}>
-				<Table
-					className="configurations-list-table"
-					selectable={false}
-					sortable
-				>
-					<Table.Header>
-						<Table.Row>{displayHeaders}</Table.Row>
-					</Table.Header>
-					<Table.Body>
+			<div className="table-container">
+				<Table className="configurations-list-table">
+					<TableHeader>
+						<TableRow>{displayHeaders}</TableRow>
+					</TableHeader>
+					<TableBody>
 						{filteredData.length === 0
 							? configurationsNotFound
 							: displayTableData}
-					</Table.Body>
+					</TableBody>
 				</Table>
 			</div>
 			{openCreateModal && (

@@ -1,6 +1,6 @@
+import Paginator from "container/Paginator";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
-import { Pagination } from "semantic-ui-react";
 
 const CustomPagination = ({
 	data,
@@ -17,7 +17,7 @@ const CustomPagination = ({
 		setActivePageNumber(activePageNumber);
 	}, [activePageNumber]);
 
-	const changePage = (e, { activePage }) => {
+	const changePage = (activePage) => {
 		setActivePageNumber(activePage);
 		setOldActivePage(activePage);
 	};
@@ -36,14 +36,10 @@ const CustomPagination = ({
 
 	return (
 		<div className={`custom-pagination ${hidden}`}>
-			<Pagination
-				activePage={activePageNumber}
-				firstItem={null}
-				lastItem={null}
-				pointing
-				secondary
-				totalPages={pageCount}
+			<Paginator
+				currentPage={activePageNumber}
 				onPageChange={changePage}
+				totalPages={pageCount}
 			/>
 		</div>
 	);

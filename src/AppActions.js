@@ -1,28 +1,13 @@
-import { createData, deleteData, fetchData, updateData } from "container/Api";
+import {
+	createData,
+	deleteData,
+	fetchData,
+	showErrorNotification,
+	showSuccessNotification,
+	updateData,
+} from "container/Api";
 import _ from "lodash";
-import { toast } from "sonner";
 import * as ActionTypes from "./AppConstants";
-
-const notificationOptions = { position: "top-right" };
-
-export const errorNotification = (key) => {
-	toast.error(
-		ActionTypes.notificationMessages[localStorage.getItem("icdc-lang") || "en"][
-			key
-		],
-		notificationOptions,
-	);
-};
-
-export const successNotification = (key) =>
-	toast.success(
-		ActionTypes.notificationMessages[localStorage.getItem("icdc-lang") || "en"][
-			key
-		],
-		notificationOptions,
-	);
-
-export const infoNotification = (msg) => toast.info(msg, notificationOptions);
 
 export const fetchConfigurations = () => ({
 	type: ActionTypes.CONFIGURATIONS_FETCH,
@@ -50,9 +35,9 @@ export const createConfiguration = (payload) => (dispatch) => {
 	const response = dispatch(createConfigurationAC(payload));
 	response.then(
 		() => {
-			successNotification("sucCreateNotif");
+			showSuccessNotification("sucCreateNotif");
 		},
-		(error) => errorNotification("errNotif"),
+		(error) => showErrorNotification("errNotif"),
 	);
 };
 
@@ -67,9 +52,10 @@ export const deleteConfiguration = (conf_id) => (dispatch) => {
 	const response = dispatch(deleteConfigurationAC(conf_id));
 	response.then(
 		() => {
-			successNotification("sucDeleteNotif");
+			dispatch(fetchConfigurations());
+			showSuccessNotification("sucDeleteNotif");
 		},
-		(error) => errorNotification("errDeleteNotif"),
+		(error) => showErrorNotification("errDeleteNotif"),
 	);
 };
 
@@ -92,7 +78,8 @@ export const fetchConfigurationFile = (conf_id) => ({
 	payload: fetchData(
 		ActionTypes.getFullUrl(ActionTypes.configurationFileUrl(conf_id)),
 	).then(async (response) => {
-		const text = await response.json();
+		const text = await response.text();
+		console.log(text);
 		return text;
 	}),
 });
@@ -112,8 +99,8 @@ export const updateConfigurationFile = (conf_id, payload) => (dispatch) => {
 	const response = dispatch(updateConfigurationFileAC(conf_id, payload));
 	response.then(
 		() => {
-			successNotification("sucEditNotif");
+			showSuccessNotification("sucEditNotif");
 		},
-		(error) => errorNotification("errNotif"),
+		(error) => showErrorNotification("errNotif"),
 	);
 };
