@@ -35,9 +35,9 @@ export const createConfiguration = (payload) => (dispatch) => {
 	const response = dispatch(createConfigurationAC(payload));
 	response.then(
 		() => {
-			showSuccessNotification("sucCreateNotif");
+			showSuccessNotification();
 		},
-		(error) => showErrorNotification("errNotif"),
+		(error) => showErrorNotification(error),
 	);
 };
 
@@ -53,9 +53,9 @@ export const deleteConfiguration = (conf_id) => (dispatch) => {
 	response.then(
 		() => {
 			dispatch(fetchConfigurations());
-			showSuccessNotification("sucDeleteNotif");
+			showSuccessNotification();
 		},
-		(error) => showErrorNotification("errDeleteNotif"),
+		(error) => showErrorNotification(error),
 	);
 };
 
@@ -99,8 +99,8 @@ export const updateConfigurationFile = (conf_id, payload) => (dispatch) => {
 	const response = dispatch(updateConfigurationFileAC(conf_id, payload));
 	response.then(
 		() => {
-			showSuccessNotification("sucEditNotif");
+			showSuccessNotification();
 		},
-		(error) => showErrorNotification("errNotif"),
+		(error) => showErrorNotification(error),
 	);
 };

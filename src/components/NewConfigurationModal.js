@@ -67,12 +67,12 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 
 	const engineOptions = engines.map((el) => ({
 		key: el.id,
-		value: el.id + "",
+		value: `${el.id}`,
 		text: el.name,
 	}));
 	const parentConfigsOptions = parentConfigs.map((el) => ({
 		key: el.id,
-		value: el.id + "",
+		value: `${el.id}`,
 		text: el.name,
 	}));
 
