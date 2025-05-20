@@ -29,7 +29,7 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 	const form = useForm({
 		defaultValues: initParameterGroupData,
 	});
-	const engine = form.getValues("engine");
+	const engine = form.watch("engine");
 
 	const engines = useSelector((state) => state.ConfigurationsStore.engines);
 	const parentConfigs = useSelector(
