@@ -12,7 +12,7 @@ import "./ConfigurationsDetails.scss";
 import { Button } from "container/Button";
 import { Input } from "container/Input";
 import { useTranslation } from "react-i18next";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { deleteConfiguration } from "../AppActions";
 
 const DeleteModal = (_props, ref) => {
@@ -20,6 +20,7 @@ const DeleteModal = (_props, ref) => {
 	const { t } = useTranslation();
 	const [item, setItem] = useState(null);
 	const [open, setOpen] = useState(false);
+	const navigate = useNavigate();
 
 	const dispatch = useDispatch();
 	// const navigate = useNavigate();
@@ -38,9 +39,10 @@ const DeleteModal = (_props, ref) => {
 	if (!item) return null;
 
 	const onConfirm = () => {
-		dispatch(deleteConfiguration(item.id));
-		closeModal();
-		// navigate("/configurations");
+		dispatch(deleteConfiguration(item.id)).then(() => {
+			closeModal();
+			navigate(-1);
+		});
 	};
 
 	return (

@@ -50,7 +50,7 @@ const deleteConfigurationAC = (conf_id) => ({
 
 export const deleteConfiguration = (conf_id) => (dispatch) => {
 	const response = dispatch(deleteConfigurationAC(conf_id));
-	response.then(
+	return response.then(
 		() => {
 			dispatch(fetchConfigurations());
 			showSuccessNotification();
