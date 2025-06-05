@@ -67,11 +67,15 @@ const ConfigurationsContent = () => {
 		<TableHead
 			key={key}
 			sorted={column === item.name ? direction : null}
-			onSort={() => {
-				if (item.sortable) {
-					handleSort(item.name);
-				}
-			}}
+			onSort={
+				item.sortable
+					? () => {
+							if (item.sortable) {
+								handleSort(item.name);
+							}
+						}
+					: undefined
+			}
 		>
 			{item.headerName ? t(item.headerName) : ""}
 		</TableHead>
