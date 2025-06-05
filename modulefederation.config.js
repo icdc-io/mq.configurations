@@ -1,13 +1,16 @@
-const { dependencies } = require("./package.json");
+import { dependencies } from "./package.json";
 
-module.exports = {
+export const mfConfig = (envMode) => ({
 	name: "mq_configurations",
 	filename: "remoteEntry.js",
 	exposes: {
 		"./configurations": "./src/configurations.jsx",
 	},
 	remotes: {
-		container: "host@/general.js",
+		container:
+			envMode === "development"
+				? "host@http://localhost:8000/general.js"
+				: "host@/general.js",
 	},
 	shared: {
 		react: {
@@ -26,4 +29,4 @@ module.exports = {
 			requiredVersion: dependencies["react-i18next"],
 		},
 	},
-};
+});

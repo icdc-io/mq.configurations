@@ -41,7 +41,7 @@ const DeleteModal = (_props, ref) => {
 	const onConfirm = () => {
 		dispatch(deleteConfiguration(item.id)).then(() => {
 			closeModal();
-			navigate(-1);
+			navigate("..");
 		});
 	};
 
