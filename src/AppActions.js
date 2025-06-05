@@ -79,7 +79,6 @@ export const fetchConfigurationFile = (conf_id) => ({
 		ActionTypes.getFullUrl(ActionTypes.configurationFileUrl(conf_id)),
 	).then(async (response) => {
 		const text = await response.text();
-		console.log(text);
 		return text;
 	}),
 });
