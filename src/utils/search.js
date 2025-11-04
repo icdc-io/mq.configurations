@@ -5,6 +5,7 @@ const setExceptions = (key) => {
 export const onSearch = (array, searchString) => {
 	const temp = [];
 	if (searchString !== "") {
+		// biome-ignore lint/suspicious/useIterableCallbackReturn: need to return void
 		array.map((item) => {
 			for (const key in item) {
 				if (

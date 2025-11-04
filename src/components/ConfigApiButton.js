@@ -1,8 +1,7 @@
 import ApiButton, { ActionTypes } from "container/ApiButton";
-import React from "react";
 import {
-	configurationUrl,
 	configurationsUrl,
+	configurationUrl,
 	getFullUrl,
 } from "../AppConstants";
 
