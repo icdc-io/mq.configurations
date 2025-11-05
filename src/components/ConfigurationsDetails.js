@@ -1,5 +1,4 @@
-import _ from "lodash";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./ConfigurationsDetails.scss";
 import { Button } from "container/Button";
 import Loader from "container/Loader";
@@ -11,7 +10,6 @@ import { useParams } from "react-router-dom";
 import {
 	fetchConfiguration,
 	fetchConfigurationFile,
-	fetchConfigurationFileList,
 	updateConfigurationFile,
 } from "../AppActions";
 import { groupInfoContentCells } from "../constants/initialData";
@@ -19,8 +17,6 @@ import ButtonBack from "../general/ButtonBack";
 // import { onSearch } from "../utils/search";
 import ConfigApiButton from "./ConfigApiButton";
 import DeleteModal from "./DeleteModal";
-
-const ApiButton = React.lazy(() => import("container/ApiButton"));
 
 const ConfigurationsDetails = () => {
 	const { t } = useTranslation();

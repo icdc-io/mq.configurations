@@ -6,7 +6,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "container/Modal";
-import React, { forwardRef, useImperativeHandle, useState } from "react";
+import { forwardRef, useImperativeHandle, useState } from "react";
 import { useDispatch } from "react-redux";
 import "./ConfigurationsDetails.scss";
 import { Button } from "container/Button";

@@ -6,7 +6,6 @@ import {
 	showSuccessNotification,
 	updateData,
 } from "container/Api";
-import _ from "lodash";
 import * as ActionTypes from "./AppConstants";
 
 export const fetchConfigurations = () => ({

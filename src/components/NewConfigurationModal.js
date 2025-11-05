@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import "./configurationsContent.scss";
 import { Button } from "container/Button";
 import { Form, useForm } from "container/Form";
@@ -13,15 +13,18 @@ import {
 } from "container/Modal";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { createConfiguration, fetchParentConfigs } from "../AppActions";
-import { fetchEngines } from "../AppActions";
+import {
+	createConfiguration,
+	fetchEngines,
+	fetchParentConfigs,
+} from "../AppActions";
 import { initParameterGroupData } from "../constants/initialData";
 import { InputFormField } from "./InputFormField";
 import { SelectFormField } from "./SelectFormField";
 import { TextareaFormField } from "./TextareaFormField";
 
 const MAX_LENGTH = 255;
-const nameRegex = /^[A-Za-z0-9\-]*$/;
+const nameRegex = /^[A-Za-z0-9-]*$/;
 
 const NewConfigurationModal = ({ open, setOpen }) => {
 	const dispatch = useDispatch();
