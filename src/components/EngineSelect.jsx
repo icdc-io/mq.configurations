@@ -18,8 +18,6 @@ const EngineSelect = ({ form }) => {
 		text: el[1],
 	}));
 
-	console.log(engineOptions);
-
 	return (
 		<SelectFormField
 			form={form}

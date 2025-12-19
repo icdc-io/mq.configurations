@@ -35,8 +35,6 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 	const queryClient = useQueryClient();
 	const { queryKey: configsQueryKey } = getConfigsList();
 
-	console.log(form.getValues());
-
 	const closeModal = () => {
 		form.reset();
 		setOpen(false);
