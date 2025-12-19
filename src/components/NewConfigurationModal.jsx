@@ -1,6 +1,5 @@
-import PropTypes from "prop-types";
-import { useEffect } from "react";
-import "./configurationsContent.scss";
+import { useQueryClient } from "@tanstack/react-query";
+import { useMutateData } from "container/Api";
 import { Button } from "container/Button";
 import { Form, useForm } from "container/Form";
 import {
@@ -11,73 +10,55 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "container/Modal";
+import { useAppSelector } from "container/ReduxActions";
+import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { useDispatch, useSelector } from "react-redux";
-import {
-	createConfiguration,
-	fetchEngines,
-	fetchParentConfigs,
-} from "../AppActions";
+import { configurationsUrl, getFullUrl } from "../AppConstants";
 import { initParameterGroupData } from "../constants/initialData";
+import { getConfigsList } from "../queries/getConfigsList";
+import ConfigFileTextarea from "./ConfigFileTextarea";
+import EngineSelect from "./EngineSelect";
 import { InputFormField } from "./InputFormField";
-import { SelectFormField } from "./SelectFormField";
+import ParentConfigSelect from "./ParentConfigSelect";
 import { TextareaFormField } from "./TextareaFormField";
 
 const MAX_LENGTH = 255;
 const nameRegex = /^[A-Za-z0-9-]*$/;
 
 const NewConfigurationModal = ({ open, setOpen }) => {
-	const dispatch = useDispatch();
 	const { t } = useTranslation();
 	const form = useForm({
 		defaultValues: initParameterGroupData,
 	});
-	const engine = form.watch("engine");
+	const account = useAppSelector((state) => state.host.email);
+	const { mutateAsync } = useMutateData({});
+	const queryClient = useQueryClient();
+	const { queryKey: configsQueryKey } = getConfigsList();
 
-	const engines = useSelector((state) => state.ConfigurationsStore.engines);
-	const parentConfigs = useSelector(
-		(state) => state.ConfigurationsStore.parentConfigs,
-	);
-
-	useEffect(() => {
-		dispatch(fetchEngines());
-	}, [dispatch]);
-
-	useEffect(() => {
-		engine && dispatch(fetchParentConfigs(engine));
-	}, [dispatch, engine]);
-
-	// const onChangeInputHandler = (field) => (e) =>
-	// 	setConfigurationData({ ...configurationData, [field]: e.target.value });
-	// const onChangeSelectHandler =
-	// 	(field) =>
-	// 	(e, { value }) =>
-	// 		setConfigurationData({ ...configurationData, [field]: value });
+	console.log(form.getValues());
 
 	const closeModal = () => {
+		form.reset();
 		setOpen(false);
 	};
 
 	const createNewConf = (values) => {
-		const payload = {
+		const body = {
 			...values,
-			engine: +values.engine,
-			inherit_from: +values.inherit_from,
+			namespace_name: account,
 		};
-		dispatch(createConfiguration(payload));
-		closeModal();
+		mutateAsync({
+			method: "POST",
+			endpoint: getFullUrl(configurationsUrl()),
+			body,
+		}).then((response) => {
+			queryClient.setQueryData(configsQueryKey, (cachedConfigs) => [
+				...cachedConfigs,
+				response,
+			]);
+			closeModal();
+		});
 	};
-
-	const engineOptions = engines.map((el) => ({
-		key: el.id,
-		value: `${el.id}`,
-		text: el.name,
-	}));
-	const parentConfigsOptions = parentConfigs.map((el) => ({
-		key: el.id,
-		value: `${el.id}`,
-		text: el.name,
-	}));
 
 	return (
 		<Dialog open={open} onOpenChange={closeModal}>
@@ -109,28 +90,8 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 								},
 							}}
 						/>
-						<SelectFormField
-							form={form}
-							fieldInfo={{
-								name: "engine",
-								label: "brokerType",
-								options: engineOptions,
-								rules: {
-									required: "required",
-								},
-							}}
-						/>
-						<SelectFormField
-							form={form}
-							fieldInfo={{
-								name: "inherit_from",
-								label: "parentConfiguration",
-								options: parentConfigsOptions,
-								rules: {
-									required: "required",
-								},
-							}}
-						/>
+						<EngineSelect form={form} />
+						<ParentConfigSelect form={form} />
 						<TextareaFormField
 							form={form}
 							fieldInfo={{
@@ -146,6 +107,7 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 								},
 							}}
 						/>
+						<ConfigFileTextarea form={form} />
 						<DialogFooter>
 							<DialogClose asChild>
 								<Button type="button" variant="secondary" onClick={closeModal}>
@@ -162,7 +124,6 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 };
 
 NewConfigurationModal.propTypes = {
-	t: PropTypes.any,
 	open: PropTypes.bool,
 	setOpen: PropTypes.func,
 };

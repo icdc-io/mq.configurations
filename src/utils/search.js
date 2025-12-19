@@ -1,29 +1,19 @@
-const setExceptions = (key) => {
-	return key.includes("exception");
-};
+import { fieldGetter } from "container/fieldGetter";
 
-export const onSearch = (array, searchString) => {
-	const temp = [];
-	if (searchString !== "") {
-		// biome-ignore lint/suspicious/useIterableCallbackReturn: need to return void
-		array.map((item) => {
-			for (const key in item) {
-				if (
-					item[key] &&
-					typeof item[key] !== "boolean" &&
-					!setExceptions(key) &&
-					typeof item[key] !== "number" &&
-					typeof item[key] !== "object" &&
-					key !== "key" &&
-					key !== "certificate" &&
-					item[key].toLowerCase().includes(searchString.toLowerCase())
-				) {
-					temp.push(item);
-					break;
-				}
-			}
-		});
-		return temp;
-	}
-	return array;
+export const onSearch = (array, searchString = "", searchFields) => {
+	if (!array) return [];
+
+	if (!searchString) return array;
+
+	if (searchFields?.length)
+		return array.filter((item) =>
+			searchFields.some((fieldName) =>
+				fieldGetter(item, fieldName)
+					?.toString()
+					.toLowerCase()
+					.includes(searchString.toLowerCase()),
+			),
+		);
+
+	return onSearch(array, searchString, Object.keys(array[0]));
 };

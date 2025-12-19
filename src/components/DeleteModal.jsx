@@ -1,3 +1,7 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { useMutateData } from "container/Api";
+import { Button } from "container/Button";
+import { Input } from "container/Input";
 import {
 	Dialog,
 	DialogClose,
@@ -7,13 +11,13 @@ import {
 	DialogTitle,
 } from "container/Modal";
 import { forwardRef, useImperativeHandle, useState } from "react";
-import { useDispatch } from "react-redux";
-import "./ConfigurationsDetails.scss";
-import { Button } from "container/Button";
-import { Input } from "container/Input";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { deleteConfiguration } from "../AppActions";
+import { configurationUrl, getFullUrl } from "../AppConstants";
+import { getConfigById } from "../queries/getConfigById";
+import { getConfigsList } from "../queries/getConfigsList";
+
+// import "./ConfigurationsDetails.scss";
 
 const DeleteModal = (_props, ref) => {
 	const [confirm, setConfirm] = useState("");
@@ -21,9 +25,10 @@ const DeleteModal = (_props, ref) => {
 	const [item, setItem] = useState(null);
 	const [open, setOpen] = useState(false);
 	const navigate = useNavigate();
-
-	const dispatch = useDispatch();
-	// const navigate = useNavigate();
+	const { mutateAsync } = useMutateData({});
+	const queryClient = useQueryClient();
+	const { queryKey: configsQueryKey } = getConfigsList();
+	const { queryKey: configQueryKey } = getConfigById();
 
 	useImperativeHandle(ref, () => ({
 		handleClick: (instance) => {
@@ -33,13 +38,21 @@ const DeleteModal = (_props, ref) => {
 	}));
 
 	const closeModal = () => {
+		setConfirm("");
 		setOpen(false);
 	};
 
 	if (!item) return null;
 
 	const onConfirm = () => {
-		dispatch(deleteConfiguration(item.id)).then(() => {
+		mutateAsync({
+			method: "DELETE",
+			endpoint: getFullUrl(configurationUrl(item.id)),
+		}).then(() => {
+			queryClient.setQueryData(configsQueryKey, (cachedConfigs) =>
+				cachedConfigs.filter((cachedConfig) => cachedConfig.id !== item.id),
+			);
+			queryClient.removeQueries({ queryKey: configQueryKey });
 			closeModal();
 			navigate("..");
 		});

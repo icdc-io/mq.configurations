@@ -27,6 +27,10 @@ export const SelectFormField = ({ fieldInfo, form }) => {
 			name={fieldInfo.name}
 			rules={fieldInfo.rules}
 			render={({ field }) => {
+				const onChange = (value) => {
+					field.onChange(value);
+					fieldInfo.onChange?.(value);
+				};
 				const { error } = form.getFieldState(fieldInfo.name);
 				return (
 					<FormItem className={fieldInfo.className}>
@@ -34,7 +38,7 @@ export const SelectFormField = ({ fieldInfo, form }) => {
 							<b>{t(fieldInfo.label)}</b>
 						</FormLabel>
 						<Select
-							onValueChange={field.onChange}
+							onValueChange={onChange}
 							defaultValue={field.value}
 							disabled={fieldInfo.disabled}
 						>
