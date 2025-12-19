@@ -26,7 +26,11 @@ export const TextareaFormField = ({ fieldInfo, form }) => {
 							<b>{t(fieldInfo.label)}</b>
 						</FormLabel>
 						<FormControl>
-							<Textarea placeholder={t(fieldInfo.placeholder)} {...field} />
+							<Textarea
+								placeholder={t(fieldInfo.placeholder)}
+								{...field}
+								rows={fieldInfo.rows}
+							/>
 						</FormControl>
 						{error?.message && <FormMessage>{t(error.message)}</FormMessage>}
 						{fieldInfo.description && (
