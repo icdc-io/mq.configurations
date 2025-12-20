@@ -13,17 +13,27 @@ import { groupInfoContentCells } from "../constants/initialData";
 import ButtonBack from "../general/ButtonBack";
 import { getConfigById } from "../queries/getConfigById";
 import "../styles/ConfigurationDetails.scss";
+import { useQueryClient } from "@tanstack/react-query";
 import { fieldGetter } from "container/fieldGetter";
+import { configurationUrl, getFullUrl } from "../AppConstants";
+import { getConfigsList } from "../queries/getConfigsList";
 
 const ConfigurationDetails = () => {
 	const { t } = useTranslation();
+	const queryClient = useQueryClient();
+	const { queryKey: configsQueryKey } = getConfigsList();
 
 	const { id } = useParams();
 	const ref = useRef();
 
 	const { mutateAsync } = useMutateData({});
 
-	const { data: configuration, isLoading, isError } = getConfigById(id);
+	const {
+		data: configuration,
+		isLoading,
+		isError,
+		queryKey,
+	} = getConfigById(id);
 
 	const [config, setConfig] = useState("");
 
@@ -32,7 +42,20 @@ const ConfigurationDetails = () => {
 	}, [configuration]);
 
 	const saveFile = () => {
-		// dispatch(updateConfigurationFile(id, config));
+		mutateAsync({
+			method: "PATCH",
+			endpoint: getFullUrl(configurationUrl(id)),
+			body: {
+				data: config,
+			},
+		}).then((response) => {
+			queryClient.setQueryData(queryKey, () => response);
+			queryClient.setQueryData(configsQueryKey, (cachedConfigs) =>
+				cachedConfigs.map((cachedConfig) =>
+					cachedConfig.id === +id ? response : cachedConfig,
+				),
+			);
+		});
 	};
 
 	const onDelete = (instance) => (_e) => {

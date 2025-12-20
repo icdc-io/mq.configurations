@@ -30,7 +30,7 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 	const form = useForm({
 		defaultValues: initParameterGroupData,
 	});
-	const account = useAppSelector((state) => state.host.email);
+	const account = useAppSelector((state) => state.host.user.account);
 	const { mutateAsync } = useMutateData({});
 	const queryClient = useQueryClient();
 	const { queryKey: configsQueryKey } = getConfigsList();

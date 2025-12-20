@@ -14,20 +14,12 @@ const ParentConfigSelect = ({ form }) => {
 			key: config.id,
 			value: `${config.id}`,
 			text: config.name,
-			// info: fieldGetter(config, "parent"),
 		}));
-
-	const onChange = (value) => {
-		form.setValue(
-			"parent",
-			configs.find((config) => config.id === +value)?.parent,
-		);
-	};
 
 	useEffect(() => {
 		if (engine) {
-			form.setValue("parent", null);
 			form.setValue("parent_id", "");
+			form.setValue("data", "");
 		}
 	}, [engine]);
 
@@ -42,7 +34,6 @@ const ParentConfigSelect = ({ form }) => {
 				rules: {
 					required: "required",
 				},
-				onChange,
 			}}
 		/>
 	);
