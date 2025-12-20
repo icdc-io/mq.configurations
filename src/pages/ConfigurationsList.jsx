@@ -35,7 +35,7 @@ const ConfigurationsList = () => {
 		"",
 	);
 	const [openCreateModal, setOpenCreateModal] = useState(false);
-	const { data: configurations, isLoading, isError } = getConfigsList();
+	const { data: configurations, isLoading, isError, error } = getConfigsList();
 	const { data: engines } = getEnginesList();
 	const filteredData = sortByParams(
 		onSearch(
@@ -112,7 +112,9 @@ const ConfigurationsList = () => {
 			<div className="configurations-header">
 				<div className="configurations-header-item">
 					<h2>{t("configurations")}</h2>
-					<div className="mark">{configurations?.length}</div>
+					{configurations?.length && (
+						<div className="mark">{configurations.length}</div>
+					)}
 				</div>
 				<p>{t("configurationsDescript")}</p>
 			</div>
@@ -141,7 +143,7 @@ const ConfigurationsList = () => {
 					<TableBody>
 						{isError ? (
 							<TableCell colSpan={100}>
-								<ErrorScreen />
+								<ErrorScreen message={error.message} />
 							</TableCell>
 						) : isLoading ? (
 							<TableRow>
