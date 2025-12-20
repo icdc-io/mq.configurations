@@ -29,9 +29,10 @@ const ConfigurationDetails = () => {
 	const { mutateAsync } = useMutateData({});
 
 	const {
-		data: configuration,
+		data: configuration = {},
 		isLoading,
 		isError,
+		error,
 		queryKey,
 	} = getConfigById(id);
 
@@ -67,7 +68,7 @@ const ConfigurationDetails = () => {
 	return (
 		<div className="configuration-details">
 			<ButtonBack back={t("back")} path={".."} />
-			{configuration && (
+			{configuration.name && (
 				<div className="configuration-details-title">
 					<h2>{configuration.name}</h2>
 					<ConfigApiButton />
@@ -75,7 +76,9 @@ const ConfigurationDetails = () => {
 			)}
 
 			{isError ? (
-				<ErrorScreen />
+				<Segment className="temp-loader">
+					<ErrorScreen message={error?.message} />
+				</Segment>
 			) : isLoading ? (
 				<Segment className="temp-loader">
 					<Loader />
