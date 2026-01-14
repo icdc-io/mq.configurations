@@ -43,7 +43,9 @@ const NewConfigurationModal = ({ open, setOpen }) => {
 	const createNewConf = (values) => {
 		const body = {
 			...values,
-			namespace_name: account,
+			namespace: {
+				name: account,
+			},
 		};
 		mutateAsync({
 			method: "POST",
