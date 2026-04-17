@@ -35,7 +35,7 @@ export const SelectFormField = ({ fieldInfo, form }) => {
 						</FormLabel>
 						<Select
 							onValueChange={field.onChange}
-							defaultValue={field.value}
+							value={field.value}
 							disabled={fieldInfo.disabled}
 						>
 							<FormControl>

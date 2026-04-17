@@ -1,0 +1,44 @@
+{
+	"en": {
+		"translation": {
+			"configurations": "Configurations",
+			"configurationsDescript": "This serves as your central hub for managing and organizing your broker configurations. Create, modify, and access detailed information about each configuration. Generate new configurations and make modifications as needed. Managing the settings of your brokers is achieved by assigning these configurations to them.",
+			"parentConfiguration": "Parent Configuration",
+			"name": "Name",
+			"newConfiguration": "New Configuration",
+			"no_configurations_found": "No configurations",
+			"brokerType": "Broker Type",
+			"configurationDescrPlaceholder": "Enter configuration description",
+			"configurationNamePlaceholder": "Enter configuration name",
+			"configurationInfo": "Configuration Information",
+			"configurationFile": "Configuration File",
+			"deleteConfiguration": "Delete Configuration",
+			"deleteConfigurationWarn": "Deleting this configuration will permanently remove all associated data and configurations. This action cannot be undone.",
+			"deleteMessage": "Are you sure you want to delete ",
+			"toConfirm": " to confirm.",
+			"type": "Type ",
+			"isType": "Type"
+		}
+	},
+	"ru": {
+		"translation": {
+			"configurations": "Конфигурации",
+			"configurationsDescript": "Это ваш центральный хаб для управления и организации конфигураций вашего брокера. Создавайте, изменяйте и получайте подробную информацию о каждой конфигурации. Создавайте новые конфигурации и вносите изменения по мере необходимости. Управление настройками ваших брокеров осуществляется путем назначения им этих конфигураций.",
+			"parentConfiguration": "Родительская конфигурация",
+			"name": "Имя",
+			"newConfiguration": "Новая конфигурация",
+			"no_configurations_found": "Конфигураций не найдено",
+			"brokerType": "Тип брокера",
+			"configurationDescrPlaceholder": "Введите описание конфигурации",
+			"configurationNamePlaceholder": "Введите имя конфигурации",
+			"configurationInfo": "Информация о конфигурации",
+			"configurationFile": "Конфигурационный файл",
+			"deleteConfiguration": "Удалить конфигурацию",
+			"deleteConfigurationWarn": "Удаление этой конфигурации приведет к безвозвратному удалению всех связанных данных и конфигураций. Это действие не может быть отменено.",
+			"deleteMessage": "Вы уверены, что хотите удалить ",
+			"toConfirm": " для подтверждения.",
+			"type": "Введите ",
+			"isType": "Тип"
+		}
+	}
+}
